@@ -1,59 +1,100 @@
-# StudentManagementUi
+# Student Management System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+A web-based Student Management System developed using Angular. This application allows users to add, view, search, edit, and delete student records.
 
-## Development server
+## Technologies Used
 
-To start a local development server, run:
+- Angular 21
+- TypeScript
+- HTML
+- CSS
+- Git and GitHub
+
+## Features
+
+- Dashboard displaying the total number of students.
+- Add new student details.
+- View all students in a table.
+- Search students by name, email, or course.
+- Edit existing student details.
+- Delete student records with confirmation.
+- Form validation for student details.
+- Responsive user interface.
+- Navigation using Angular routing.
+
+## Student Details
+
+Each student record contains:
+
+- ID
+- Full Name
+- Email
+- Course
+- Age
+
+## How to Run the Project
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Vaishnavi-7033/student-management-system.git
+```
+
+2. Open the project folder:
+
+```bash
+cd student-management-ui
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+5. Open your browser and visit:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200/
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Build
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+To create a production build:
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Project Structure
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```text
+src/
+ └── app/
+     ├── components/
+     │   ├── dashboard/
+     │   ├── student-list/
+     │   └── student-form/
+     ├── models/
+     │   └── student.ts
+     ├── services/
+     │   └── student.ts
+     ├── app.routes.ts
+     └── app.ts
 ```
 
-## Running end-to-end tests
+## Note
 
-For end-to-end (e2e) testing, run:
+Student records are currently stored in memory. They will reset when the application is refreshed.
 
-```bash
-ng e2e
-```
+## Author
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Vaishnavi Yadav
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+GitHub: https://github.com/Vaishnavi-7033
