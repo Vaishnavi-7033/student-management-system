@@ -1,3 +1,4 @@
+
 import { FormsModule } from '@angular/forms';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -16,78 +17,71 @@ export class StudentList implements OnInit {
   students: Student[] = [];
   searchText: string = '';
 
+  selectedStudent: Student | null = null;
+
+  editForm: Student = {
+    id: 0,
+    fullName: '',
+    email: '',
+    course: '',
+    age: 0
+  };
+
   constructor(private studentService: StudentService) {}
 
+  // Load students when component starts
   ngOnInit(): void {
     this.students = this.studentService.getStudents();
   }
 
-  // Search students
+  // Search students using StudentService
   get filteredStudents(): Student[] {
-    const search = this.searchText.toLowerCase().trim();
-
-    return this.students.filter(student =>
-      student.fullName.toLowerCase().includes(search) ||
-      student.email.toLowerCase().includes(search) ||
-      student.course.toLowerCase().includes(search)
-    );
+    return this.studentService.searchStudents(this.searchText);
   }
 
-  // Edit student with validation
+  // Load existing student details into edit form
   editStudent(student: Student): void {
+    this.selectedStudent = student;
+    this.editForm = { ...student };
+  }
 
-    const fullName = prompt('Enter full name:', student.fullName);
-    if (fullName === null) return;
+  // Save updated student details
+  saveEdit(): void {
 
-    if (!/^[A-Za-z ]{3,50}$/.test(fullName.trim())) {
-      alert('Name must contain 3–50 letters and spaces.');
+    if (
+      !this.editForm.fullName.trim() ||
+      !/^[A-Za-z ]{3,50}$/.test(this.editForm.fullName.trim()) ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.editForm.email.trim()) ||
+      this.editForm.course.trim().length < 2 ||
+      this.editForm.course.trim().length > 50 ||
+      !Number.isInteger(this.editForm.age) ||
+      this.editForm.age < 16 ||
+      this.editForm.age > 100
+    ) {
+      alert('Please enter valid student details.');
       return;
     }
 
-    const email = prompt('Enter email:', student.email);
-    if (email === null) return;
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      alert('Please enter a valid email address.');
-      return;
-    }
-
-    const course = prompt('Enter course:', student.course);
-    if (course === null) return;
-
-    if (course.trim().length < 2 || course.trim().length > 50) {
-      alert('Course must contain 2–50 characters.');
-      return;
-    }
-
-    const ageInput = prompt('Enter age:', student.age.toString());
-    if (ageInput === null) return;
-
-    const age = Number(ageInput);
-
-    if (!Number.isInteger(age) || age < 16 || age > 100) {
-      alert('Please enter a valid age between 16 and 100.');
-      return;
-    }
-
-    const updatedStudent: Student = {
-      ...student,
-      fullName: fullName.trim(),
-      email: email.trim(),
-      course: course.trim(),
-      age
-    };
-
-    this.studentService.updateStudent(updatedStudent);
+    this.studentService.updateStudent({
+      ...this.editForm,
+      fullName: this.editForm.fullName.trim(),
+      email: this.editForm.email.trim(),
+      course: this.editForm.course.trim()
+    });
 
     this.students = this.studentService.getStudents();
+    this.selectedStudent = null;
 
     alert('Student updated successfully!');
   }
 
+  // Cancel editing
+  cancelEdit(): void {
+    this.selectedStudent = null;
+  }
+
   // Delete student
   deleteStudent(id: number): void {
-
     const confirmDelete = confirm(
       'Are you sure you want to delete this student?'
     );
@@ -95,7 +89,6 @@ export class StudentList implements OnInit {
     if (confirmDelete) {
       this.studentService.deleteStudent(id);
       this.students = this.studentService.getStudents();
-
       alert('Student deleted successfully!');
     }
   }

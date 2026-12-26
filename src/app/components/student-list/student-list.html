@@ -1,3 +1,4 @@
+
 <div class="container">
 
   <h2>Student List</h2>
@@ -27,6 +28,7 @@
         <td>{{ student.email }}</td>
         <td>{{ student.course }}</td>
         <td>{{ student.age }}</td>
+
         <td>
           <button (click)="editStudent(student)">Edit</button>
           <button (click)="deleteStudent(student.id)">Delete</button>
@@ -42,5 +44,62 @@
   <p *ngIf="students.length > 0 && filteredStudents.length === 0">
     No matching students found.
   </p>
+
+  <!-- Edit Student Form -->
+  <div class="edit-form" *ngIf="selectedStudent">
+
+    <h2>Edit Student</h2>
+
+    <form (ngSubmit)="saveEdit()" ngNativeValidate>
+
+      <label>Full Name</label>
+      <input
+        type="text"
+        name="editFullName"
+        [(ngModel)]="editForm.fullName"
+        minlength="3"
+        maxlength="50"
+        pattern="[A-Za-z ]+"
+        required
+      />
+
+      <label>Email</label>
+      <input
+        type="email"
+        name="editEmail"
+        [(ngModel)]="editForm.email"
+        required
+      />
+
+      <label>Course</label>
+      <input
+        type="text"
+        name="editCourse"
+        [(ngModel)]="editForm.course"
+        minlength="2"
+        maxlength="50"
+        required
+      />
+
+      <label>Age</label>
+      <input
+        type="number"
+        name="editAge"
+        [(ngModel)]="editForm.age"
+        min="16"
+        max="100"
+        step="1"
+        required
+      />
+
+      <button type="submit">Save Changes</button>
+
+      <button type="button" (click)="cancelEdit()">
+        Cancel
+      </button>
+
+    </form>
+
+  </div>
 
 </div>
